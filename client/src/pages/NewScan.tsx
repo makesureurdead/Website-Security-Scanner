@@ -7,6 +7,7 @@ import { Shield, ArrowRight, Link as LinkIcon, AlertTriangle } from "lucide-reac
 import AppShell from "@/components/AppShell";
 import RiskMeter from "@/components/RiskMeter";
 import { MetricCard } from "@/components/MetricCard";
+import { TermsModal } from "@/components/TermsModal";
 
 import { useCreateScan } from "@/hooks/use-scans";
 import { useToast } from "@/hooks/use-toast";
@@ -67,6 +68,7 @@ export default function NewScan() {
 
   return (
     <AppShell>
+      <TermsModal />
       <div className="relative">
         <div className="stagger space-y-6 animate-in-fade">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
