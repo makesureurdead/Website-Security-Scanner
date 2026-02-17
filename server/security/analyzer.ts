@@ -434,29 +434,6 @@ async function checkPorts(u: URL): Promise<{ check: AnalyzerCheck; findings: Ana
   const findings: AnalyzerFinding[] = [];
   const host = u.hostname;
 
-  // Try to avoid scanning internal/private targets.
-  const { a } = await resolveHost(host);
-  const ip = a[0];
-  if (ip && isPrivateIp(ip)) {
-    return {
-      check: makeCheck({
-        key: "ports",
-        title: "Open ports and running services",
-        passed: false,
-        score: 0,
-        details: "Refused to scan private/internal network targets.",
-      }),
-      findings: [
-        makeFinding({
-          severity: "high",
-          title: "Port scan blocked for private IP",
-          description: "The host resolved to a private/internal IP address. Port scanning was skipped.",
-          recommendation: "Only scan public targets you own or have explicit permission to test.",
-        }),
-      ],
-    };
-  }
-
   let openPorts: Array<{ port: number; service?: string }> = [];
   try {
     const out = await runNmap(host);
